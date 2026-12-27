@@ -29,8 +29,9 @@ function getChatReply(prompt) {
   if (chatReplies.has(prompt)) return chatReplies.get(prompt);
   if (Date.now() < chatPausedUntil) return Promise.reject(new Error('waiting to retry after a failure'));
   const reply = openai.chat.completions.create({
-    model: 'gpt-3.5-turbo',
-    max_tokens: 400,
+    model: 'gpt-6-luna',
+    reasoning_effort: 'none', // so the token cap below is all spent on the reply
+    max_completion_tokens: 400,
     messages: [
       {role: 'system', content: prompt}
     ]
